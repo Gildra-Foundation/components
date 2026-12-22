@@ -31,6 +31,9 @@
   --atlas-negative: #e2735f;
   --atlas-caution: #e3b25a;
   --atlas-info: #93b3d8;
+  --atlas-chapter-ember: #df9872;
+  --atlas-chapter-violet: #c2b3e4;
+  --atlas-chapter-sand: #d9c294;
   --atlas-font-display: var(--font-atlas-display), "Alegreya Fallback Local", Georgia, "Times New Roman", serif;
   --atlas-font-ui: var(--font-ui), "Inter Fallback Local", "Segoe UI", Roboto, Arial, sans-serif;
   --atlas-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
