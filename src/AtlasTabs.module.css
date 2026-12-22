@@ -1,0 +1,38 @@
+/* atlas:strict — tabs: an underlined row, or a compact segmented group. */
+.tabs { display: grid; gap: var(--atlas-space-4); }
+/* One line on every screen: a long list scrolls sideways instead of wrapping into rows. */
+.list { display: flex; gap: var(--atlas-space-1); min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.list[aria-orientation="vertical"] { flex-direction: column; overflow: visible; }
+.tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--atlas-control-height);
+  padding: 0 var(--atlas-space-3);
+  color: var(--atlas-text-muted);
+  border: 0;
+  background: none;
+  font: 600 var(--atlas-text-body) / 1.2 var(--atlas-font-ui);
+  cursor: pointer;
+}
+.tab:hover { color: var(--atlas-text-strong); }
+.tab:focus-visible { outline: 2px solid var(--atlas-accent-strong); outline-offset: -2px; border-radius: var(--atlas-radius-control); }
+.count { color: var(--atlas-text-subtle); font-size: var(--atlas-text-small); font-variant-numeric: lining-nums tabular-nums; }
+
+.underline .list { border-bottom: 1px solid var(--atlas-line); }
+.underline .tab[aria-selected="true"] { color: var(--atlas-text-strong); box-shadow: 0 -2px 0 var(--atlas-accent) inset; }
+
+.segmented .list { justify-self: start; max-width: 100%; padding: 3px; border: 1px solid var(--atlas-line); border-radius: var(--atlas-radius-control); background: var(--atlas-surface-sunken); }
+.segmented .tab { min-height: 36px; border-radius: calc(var(--atlas-radius-control) - 3px); }
+.segmented .tab[aria-selected="true"] { color: var(--atlas-text-strong); background: var(--atlas-surface-selected); box-shadow: 0 0 0 1px var(--atlas-line-strong) inset; }
+
+/* A grid item: without this, wide content (a scrolling table) stretches the panel and the frame clips it. */
+.panel { min-width: 0; }
+.panel:focus-visible { outline: 2px solid var(--atlas-accent-strong); outline-offset: 4px; }
+
+/* Touch: a 44 px target for every tab. */
+@media (max-width: 720px), (pointer: coarse) {
+  .segmented .tab { min-height: var(--atlas-control-height); }
+}
+@media (forced-colors: active) { .tab[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

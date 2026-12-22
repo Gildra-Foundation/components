@@ -1,0 +1,32 @@
+/* Valyro owns the alert structure and icons; atlas gives it the flat
+   surface with the tone as a left rule. */
+.notice:global(.ui-alert) {
+  --_c: var(--atlas-accent);
+  --_text: var(--atlas-text-strong);
+  --ui-alert-padding: var(--atlas-space-3) var(--atlas-space-4);
+  --ui-alert-align: center;
+  --ui-alert-radius: var(--atlas-radius-control);
+  --ui-alert-bg: var(--atlas-surface);
+  --ui-alert-bg-wash: ;
+  --ui-alert-border-color: var(--atlas-line-soft);
+  --ui-alert-icon-fg: var(--_c);
+  --ui-alert-body-fg: var(--atlas-text-muted);
+  --ui-raised-shadow: none;
+  --ui-blur: none;
+  gap: var(--atlas-space-3) var(--atlas-space-4);
+  border-left: 3px solid var(--_c);
+  font-family: var(--atlas-font-ui);
+}
+
+.notice:global(.ui-alert[data-variant="warning"]) { --_c: var(--atlas-caution); }
+
+.notice :global(.ui-alert__icon) svg { width: 20px; height: 20px; }
+.notice :global(.ui-alert__title) { color: var(--atlas-text-strong); font-size: var(--atlas-text-body); font-weight: 600; }
+.notice :global(.ui-alert__description) { font-size: var(--atlas-text-small); line-height: var(--atlas-leading-body); }
+.notice :global(.ui-alert__title + .ui-alert__description) { margin-top: 4px; }
+.notice :global(.ui-alert__description a) { color: var(--atlas-accent); }
+
+@media (max-width: 720px) {
+  .notice:global(.ui-alert) { --ui-alert-padding: var(--atlas-space-4); }
+  .notice :global(.ui-alert__action) { flex-basis: 100%; }
+}

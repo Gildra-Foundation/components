@@ -1,0 +1,24 @@
+/* atlas:strict — compact link: icon, name, one line, chevron. */
+.tile {
+  display: flex;
+  align-items: center;
+  gap: var(--atlas-space-3);
+  min-height: 60px;
+  padding: var(--atlas-space-2) var(--atlas-space-4);
+  color: inherit;
+  border: 1px solid var(--atlas-line-soft);
+  border-radius: var(--atlas-radius-card);
+  background: var(--atlas-surface);
+  text-decoration: none;
+}
+.tile:hover { border-color: var(--atlas-line-strong); background: var(--atlas-surface-raised); }
+.tile:focus-visible { outline: 2px solid var(--atlas-accent-strong); outline-offset: 2px; }
+/* Order number of an encounter or a step: the tile's marker when it has no icon. */
+.index { flex: none; min-width: 2ch; color: var(--atlas-accent); font: 600 var(--atlas-text-title) / 1 var(--atlas-font-ui); font-variant-numeric: tabular-nums; }
+.icon { display: grid; flex: none; place-items: center; color: var(--atlas-accent); }
+.icon svg { width: 22px; height: 22px; }
+.icon img { width: 40px; height: 40px; border-radius: var(--atlas-radius-control); object-fit: cover; }
+.copy { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.copy strong { color: var(--atlas-text-strong); font-size: var(--atlas-text-body); font-weight: 600; }
+.copy small { color: var(--atlas-text-muted); font-size: var(--atlas-text-small); line-height: 1.4; }
+.chevron { flex: none; width: 18px; height: 18px; color: var(--atlas-text-subtle); }

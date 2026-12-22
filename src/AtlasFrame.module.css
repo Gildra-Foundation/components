@@ -1,0 +1,91 @@
+/* atlas:strict — page frame: one still picture band, the content column, the footer. */
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Fills the screen under the sticky top bar, no more: a short page does not
+     scroll, and its footer rests at the bottom of the screen. */
+  min-height: calc(100dvh - var(--atlas-sticky-top, 0px) - var(--cookie-notice-space, 0px));
+  overflow: clip;
+  color: var(--atlas-text);
+  background: var(--atlas-bg);
+  font-family: var(--atlas-font-ui);
+  isolation: isolate;
+}
+/* A block of the page opened to the full screen (position: fixed) covers the sticky site header too. */
+.frame:has([data-expanded="true"]) { z-index: 85; }
+
+.scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 420px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.art { object-fit: cover; object-position: var(--atlas-frame-art-position, center 18%); }
+/* A veil in the page colour: the heading keeps its contrast on any picture, the band ends without an edge. */
+.scene::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(180deg, transparent 30%, var(--atlas-bg)),
+    linear-gradient(90deg, color-mix(in srgb, var(--atlas-bg) 90%, transparent), color-mix(in srgb, var(--atlas-bg) 62%, transparent) 55%, color-mix(in srgb, var(--atlas-bg) 42%, transparent));
+}
+@media (max-width: 720px) {
+  .scene::after {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--atlas-bg) 66%, transparent), color-mix(in srgb, var(--atlas-bg) 78%, transparent) 50%, var(--atlas-bg));
+  }
+}
+@media (prefers-contrast: more), (forced-colors: active) { .scene { display: none; } }
+
+.column {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--atlas-container));
+  margin-inline: auto;
+  padding: var(--atlas-space-4) var(--atlas-gutter) var(--atlas-space-6);
+}
+.column > main { flex: 1 0 auto; min-width: 0; }
+/* The footer closes the page flush with its lower edge. */
+.column:has(> footer) { padding-bottom: 0; }
+.column > footer { margin-inline: calc(-1 * var(--atlas-gutter)); }
+@media (max-width: 720px) { .column { padding-top: var(--atlas-space-3); } }
+
+/* "Less motion" switch (AtlasMotionToggle) */
+.motionToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--atlas-space-2);
+  min-height: 44px;
+  padding: 0;
+  color: var(--atlas-text-muted);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+.motionToggle:hover { color: var(--atlas-text-strong); }
+.motionToggle:focus-visible { outline: 2px solid var(--atlas-accent-strong); outline-offset: 3px; }
+.motionSwitch {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+  background: var(--atlas-surface-sunken);
+}
+.motionSwitch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--atlas-text-subtle);
+}
+.motionToggle[aria-pressed="true"] .motionSwitch { border-color: var(--atlas-accent); background: var(--atlas-accent-wash-strong); }
+.motionToggle[aria-pressed="true"] .motionSwitch::after { translate: 12px 0; background: var(--atlas-accent-strong); }

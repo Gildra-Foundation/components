@@ -1,0 +1,32 @@
+/* atlas:strict — the site footer: links in columns, then one line of brand, controls and legal text. */
+.legal {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--atlas-space-7);
+  color: var(--atlas-text);
+  font: var(--atlas-text-small) / var(--atlas-leading-body) var(--atlas-font-ui);
+}
+.legal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* Edge to edge from the content column or from a full-width page alike (insets in % are of the footer). */
+  inset: 0 calc((100% - 100vw) / 2);
+  border-top: 1px solid var(--atlas-line);
+  background: var(--atlas-surface-sunken);
+  pointer-events: none;
+}
+.inner { max-width: var(--atlas-container); margin-inline: auto; padding: var(--atlas-space-5) var(--atlas-gutter) var(--atlas-space-4); }
+.legalNav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--atlas-space-4) var(--atlas-space-5); }
+.legalNav a { display: flex; align-items: center; min-height: 30px; color: var(--atlas-text); text-decoration: none; text-underline-offset: 4px; }
+.legal a:hover { color: var(--atlas-text-strong); text-decoration: underline; }
+.legal :is(a, summary):focus-visible { outline: 2px solid var(--atlas-accent-strong); outline-offset: 3px; }
+.legalMeta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-2) var(--atlas-space-5); margin-top: var(--atlas-space-4); padding-top: var(--atlas-space-3); border-top: 1px solid var(--atlas-line-soft); }
+.legalControls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-2) var(--atlas-space-5); }
+.legalNotice { flex: 1 1 420px; margin: 0; color: var(--atlas-text-muted); hyphens: manual; }
+@media (max-width: 720px) {
+  .legalNav { display: grid; justify-content: stretch; gap: 0; }
+  .legalNav a { min-height: 44px; }
+  .legalMeta { margin-top: 0; }
+}
+@media (forced-colors: active) { .legal::before { background: Canvas; border-color: CanvasText; } }

@@ -1,0 +1,12 @@
+/* atlas:strict — the one block surface: a flat fill, one thin line. */
+.panel { min-width: 0; border: 1px solid var(--atlas-line-soft); border-radius: var(--atlas-radius-card); background: var(--atlas-surface); }
+.raised { background: var(--atlas-surface-raised); }
+.highlight { border-color: var(--atlas-line-strong); background: var(--atlas-surface-selected); }
+
+.pad-none { padding: 0; }
+.pad-sm { padding: var(--atlas-space-3); }
+.pad-md { padding: var(--atlas-space-4) 20px; }
+.pad-lg { padding: var(--atlas-space-5); }
+@media (max-width: 720px) {
+  .pad-md, .pad-lg { padding: var(--atlas-space-4); }
+}
